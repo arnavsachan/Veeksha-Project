@@ -92,7 +92,9 @@ async def edge_endpoint(websocket: WebSocket, bus_id: str):
         print(f"\n[-] BUS CAMERA DISCONNECTED: {bus_id}")
         cv2.destroyAllWindows()
 
-app.mount("/", StaticFiles(directory=".", html=True), name="static")
+import os
+STATIC_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
 
 if __name__ == "__main__":
     import uvicorn
